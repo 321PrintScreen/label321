@@ -43,14 +43,14 @@ button.d{color:var(--bad)}
 /* sheet */
 .pv{position:static}
 .sheet{container-type:inline-size;position:relative;width:min(100%,max(280px,calc((100dvh - 236px)*.7048)));margin:0 auto;aspect-ratio:148/210;background:var(--sheetbg);color:#000;box-shadow:0 2px 14px #0003;overflow:hidden;font-weight:500;font-family:var(--sf,'IBM Plex Sans Thai'),'IBM Plex Sans Thai',Tahoma,sans-serif;touch-action:pan-y}
-.snd{position:absolute;left:5cqw;top:8cqw;font-size:3.3cqw;line-height:1.5;white-space:pre-wrap}
-.rcv{position:absolute;left:8cqw;right:6cqw;top:27%;display:grid;grid-template-columns:auto 1fr;gap:1.5cqw;font-size:5.2cqw;line-height:1.5}
+.snd{position:absolute;left:7cqw;top:8cqw;font-size:3.3cqw;line-height:1.5;white-space:pre-wrap}
+.rcv{position:absolute;left:7cqw;right:6cqw;top:27%;display:grid;grid-template-columns:auto 1fr;gap:1.5cqw;font-size:5.2cqw;line-height:1.5}
 .rcv .pl{font-size:3.4cqw;padding-top:1.6cqw}
 .rcv .nm{font-weight:500}
 .rcv .ad{white-space:pre-wrap}
 .snd,.rcv,.det,.bk{cursor:move;touch-action:none}.snd:hover,.rcv:hover,.det:hover,.bk:hover{outline:1px dashed #1f4fd8}
 .bk{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:17cqw;font-size:4.4cqw;line-height:1.3;user-select:none;white-space:nowrap;padding:.6cqw 2cqw;border:.45cqw dashed #000;border-radius:1.2cqw;opacity:.35}
-.bk.bill{bottom:8cqw}.bk.cut{bottom:18.5cqw}
+.bk.bill{bottom:1.5cqw}.bk.cut{bottom:12cqw}
 .bk.on{opacity:1;border-style:solid}
 .bk .bx{display:inline-block;width:3.6cqw;height:3.6cqw;border:.45cqw solid #000;border-radius:.6cqw;position:relative;vertical-align:-.5cqw;margin-right:1.4cqw}
 .bk .bx::before{content:'';position:absolute;inset:-1.3cqw}
@@ -151,7 +151,6 @@ main{padding:0;max-width:none}.app{display:block}.pv{position:static}
      <span style="margin-left:auto;display:flex;gap:6px"><button class="b" style="padding:4px 10px;font-size:13px" onclick="resetImg()">↺ รีเซ็ตสี</button><button class="b d" style="padding:4px 10px;font-size:13px" onclick="delImg()">🗑️ ลบรูป</button></span>
     </div>
     <div class="fxS">
-     <div><div class="fxl">Threshold <b id="vT"></b></div><input type="range" id="fxT" min="0" max="255"></div>
      <div><div class="fxl">ความสว่าง <b id="vBri"></b></div><input type="range" id="fxBri" min="-100" max="100"></div>
      <div><div class="fxl">คอนทราสต์ <b id="vCon"></b></div><input type="range" id="fxCon" min="-100" max="100"></div>
     </div>
@@ -294,7 +293,6 @@ aside .bt button{justify-content:center;border-radius:12px}
 <div class="r"><input type="checkbox" id="inv"><span>🌓 กลับสี (Invert)</span></div>
 <div class="r"><input type="checkbox" id="gray"><span>⚪ ขาวดำ (เกรย์สเกล)</span></div>
 <div class="r"><input type="checkbox" id="thr"><span>🖨️ ขาว/ดำล้วน (ปริ้นเตอร์ความร้อน)</span></div>
-<label>ค่า Threshold <b id="tv"></b></label><input type="range" id="t" min="0" max="255">
 <label>ความสว่าง <b id="bv"></b></label><input type="range" id="bri" min="-100" max="100">
 <label>คอนทราสต์ <b id="cvv"></b></label><input type="range" id="con" min="-100" max="100">
 <div class="bt">
@@ -395,12 +393,12 @@ function select(it){
 function sync(){
   const f=$('#ctl');f.disabled=!sel;const P=sel?sel.p:P0();
   $('#inv').checked=!!P.inv;$('#gray').checked=!!P.gray;$('#thr').checked=!!P.thr;
-  $('#t').value=P.t;$('#bri').value=P.bri;$('#con').value=P.con;
+  $('#bri').value=P.bri;$('#con').value=P.con;
   const isT=!!(sel&&sel.isText);$('#txtBox').hidden=!isT;if(isT){$('#txt').value=sel.txt;$('#bx').checked=!!sel.box}
-  $('#tv').textContent=P.t;$('#bv').textContent=P.bri;$('#cvv').textContent=P.con;
+  $('#bv').textContent=P.bri;$('#cvv').textContent=P.con;
 }
 ['inv','gray','thr'].forEach(k=>$('#'+k).onchange=e=>{if(sel){sel.p[k]=e.target.checked?1:0;proc(sel)}});
-['t','bri','con'].forEach(k=>$('#'+k).oninput=e=>{if(sel){sel.p[k]=+e.target.value;proc(sel);sync()}});
+['bri','con'].forEach(k=>$('#'+k).oninput=e=>{if(sel){sel.p[k]=+e.target.value;proc(sel);sync()}});
 $('#rst').onclick=()=>{if(sel){sel.p=P0();proc(sel);sync()}};
 $('#del').onclick=del;
 function del(){if(!sel)return;const a=pages[cur].items;a.splice(a.indexOf(sel),1);sel.el.remove();sel=null;sync()}
@@ -646,7 +644,7 @@ function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{
 const cur=()=>S.imgs.find(i=>i.id===sel);
 function renderThumbs(){$('#thumbs').innerHTML=S.imgs.map(i=>`<img src="${i.src}" class="${i.id===sel?'on':''}" onclick="pick('${i.id}')">`).join('');
  const c=cur();$('#imgPanel').classList.toggle('hide',!c);
- if(c){const f=c.fx||{...FX0(),inv:c.inv>0?1:0};$('#fxInv').checked=!!f.inv;$('#fxGray').checked=!!f.gray;$('#fxThr').checked=!!f.thr;$('#fxT').value=f.t;$('#fxBri').value=f.bri;$('#fxCon').value=f.con;fxLabels(f)}}
+ if(c){const f=c.fx||{...FX0(),inv:c.inv>0?1:0};$('#fxInv').checked=!!f.inv;$('#fxGray').checked=!!f.gray;$('#fxThr').checked=!!f.thr;$('#fxBri').value=f.bri;$('#fxCon').value=f.con;fxLabels(f)}}
 function pick(id){sel=id;renderThumbs();document.querySelectorAll('.im').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));}
 const FX0=()=>({bri:0,con:0,inv:0,gray:0,thr:0,t:128});
 const fxOn=i=>!!(i.fx&&(i.fx.inv||i.fx.gray||i.fx.thr||i.fx.bri||i.fx.con));
@@ -665,8 +663,8 @@ async function ensureProc(imgs){await Promise.all((imgs||[]).filter(fxOn).map(as
  catch(e){PROCC.set(k,i.src)}}))}
 let fxRaf=0;function fxChanged(i){cancelAnimationFrame(fxRaf);fxRaf=requestAnimationFrame(()=>ensureProc([i]).then(()=>renderSheet()))}
 function ensureFx(c){if(!c.fx){c.fx=FX0();if(c.inv>0)c.fx.inv=1;c.inv=0;c.sharp=0;c.con=100;c.bri=100}return c.fx}
-function fxLabels(f){$('#vT').textContent=f.t;$('#vBri').textContent=f.bri;$('#vCon').textContent=f.con}
-const FXMAP={fxInv:['inv',1],fxGray:['gray',1],fxThr:['thr',1],fxT:['t',0],fxBri:['bri',0],fxCon:['con',0]};
+function fxLabels(f){$('#vBri').textContent=f.bri;$('#vCon').textContent=f.con}
+const FXMAP={fxInv:['inv',1],fxGray:['gray',1],fxThr:['thr',1],fxBri:['bri',0],fxCon:['con',0]};
 Object.keys(FXMAP).forEach(id=>$('#'+id).addEventListener('input',e=>{const c=cur();if(!c)return;const f=ensureFx(c),[k,chk]=FXMAP[id];f[k]=chk?(e.target.checked?1:0):+e.target.value;fxLabels(f);fxChanged(c)}));
 function resetImg(){const c=cur();if(!c)return;c.fx=FX0();Object.assign(c,{inv:0,sharp:0,con:100,bri:100});renderThumbs();renderSheet();}
 function delImg(){S.imgs=S.imgs.filter(i=>i.id!==sel);sel=S.imgs.at(-1)?.id||null;renderThumbs();renderSheet();}
