@@ -44,22 +44,22 @@ button.d{color:var(--bad)}
 .pv{position:static}
 .sheet{container-type:inline-size;position:relative;width:min(100%,max(280px,calc((100dvh - 236px)*.7048)));margin:0 auto;aspect-ratio:148/210;background:var(--sheetbg);color:#000;box-shadow:0 2px 14px #0003;overflow:hidden;font-weight:500;font-family:var(--sf,'IBM Plex Sans Thai'),'IBM Plex Sans Thai',Tahoma,sans-serif;touch-action:pan-y}
 .snd{position:absolute;left:7cqw;top:8cqw;font-size:3.3cqw;line-height:1.5;white-space:pre-wrap}
-.rcv{position:absolute;left:7cqw;right:6cqw;top:27%;display:grid;grid-template-columns:auto 1fr;gap:1.5cqw;font-size:5.2cqw;line-height:1.5}
+.rcv{position:absolute;left:7cqw;right:6cqw;top:24%;display:grid;grid-template-columns:auto 1fr;gap:1.5cqw;font-size:5.2cqw;line-height:1.5}
 .rcv .pl{font-size:3.4cqw;padding-top:1.6cqw}
 .rcv .nm{font-weight:500}
 .rcv .ad{white-space:pre-wrap}
 .snd,.rcv,.det,.bk{cursor:move;touch-action:none}.snd:hover,.rcv:hover,.det:hover,.bk:hover{outline:1px dashed #1f4fd8}
-.bk{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:17cqw;font-size:4.4cqw;line-height:1.3;user-select:none;white-space:nowrap;padding:.6cqw 2cqw;border:.45cqw dashed #000;border-radius:1.2cqw;opacity:.35}
-.bk.bill{bottom:1.5cqw}.bk.cut{bottom:12cqw}
+.bk{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:17cqw;font-size:3.6cqw;line-height:1.3;user-select:none;white-space:nowrap;padding:.5cqw 1.7cqw;border:.4cqw dashed #000;border-radius:1cqw;opacity:.35}
+.bk.bill{bottom:1.5cqw}.bk.cut{bottom:11cqw}
 .bk.on{opacity:1;border-style:solid}
-.bk .bx{display:inline-block;width:3.6cqw;height:3.6cqw;border:.45cqw solid #000;border-radius:.6cqw;position:relative;vertical-align:-.5cqw;margin-right:1.4cqw}
+.bk .bx{display:inline-block;width:3cqw;height:3cqw;border:.4cqw solid #000;border-radius:.5cqw;position:relative;vertical-align:-.4cqw;margin-right:1.2cqw}
 .bk .bx::before{content:'';position:absolute;inset:-1.3cqw}
 .bk .bx{cursor:pointer}
-.bk.on .bx::after{content:'';position:absolute;left:.85cqw;top:-.5cqw;width:1.2cqw;height:2.4cqw;border:solid #000;border-width:0 .55cqw .55cqw 0;transform:rotate(45deg)}
+.bk.on .bx::after{content:'';position:absolute;left:.7cqw;top:-.4cqw;width:1cqw;height:2cqw;border:solid #000;border-width:0 .45cqw .45cqw 0;transform:rotate(45deg)}
 [data-edit]:empty::before{content:attr(data-ph);opacity:.3}
 [data-edit]:focus{outline:1.5px solid #1f4fd8;outline-offset:2px;background:#1f4fd81a;cursor:text}
 .det [data-edit]{white-space:pre-wrap;min-height:1.4em}
-.hascod .snd{top:26cqw}.hascod .rcv{top:31%}
+.hascod .snd{top:20.5cqw}.hascod .rcv{top:29%}
 .cod{position:absolute;left:4cqw;right:4cqw;top:3cqw;text-align:center;font-size:7.2cqw;line-height:1.3;border:1.1cqw solid #000;border-radius:2cqw;padding:2cqw 2cqw}
 .ems{position:absolute;right:4cqw;top:3cqw;font-size:14cqw;font-weight:600;line-height:1;border:1cqw solid #000;border-radius:2cqw;padding:1.5cqw 3.5cqw}
 .dt{position:absolute;right:3cqw;bottom:1.6cqw;font-size:2.8cqw;line-height:1;font-weight:600;letter-spacing:.02em;pointer-events:none}
@@ -148,6 +148,7 @@ main{padding:0;max-width:none}.app{display:block}.pv{position:static}
      <label class="fxr" title="กลับสี (Invert)"><span>🌓 กลับสี</span><span class="sw"><input type="checkbox" id="fxInv"><i></i></span></label>
      <label class="fxr" title="ขาวดำ (เกรย์สเกล)"><span>⚪ ขาวดำ</span><span class="sw"><input type="checkbox" id="fxGray"><i></i></span></label>
      <label class="fxr" title="ขาว/ดำล้วน สำหรับปริ้นเตอร์ความร้อน"><span>🖨️ ขาว/ดำล้วน</span><span class="sw"><input type="checkbox" id="fxThr"><i></i></span></label>
+     <label class="fxr" title="ลบพื้นหลังรูป เหลือเฉพาะตัวงาน"><span>🧽 ลบพื้นหลัง</span><span class="sw"><input type="checkbox" id="fxBg"><i></i></span></label>
      <span style="margin-left:auto;display:flex;gap:6px"><button class="b" style="padding:4px 10px;font-size:13px" onclick="resetImg()">↺ รีเซ็ตสี</button><button class="b d" style="padding:4px 10px;font-size:13px" onclick="delImg()">🗑️ ลบรูป</button></span>
     </div>
     <div class="fxS">
@@ -293,6 +294,7 @@ aside .bt button{justify-content:center;border-radius:12px}
 <div class="r"><input type="checkbox" id="inv"><span>🌓 กลับสี (Invert)</span></div>
 <div class="r"><input type="checkbox" id="gray"><span>⚪ ขาวดำ (เกรย์สเกล)</span></div>
 <div class="r"><input type="checkbox" id="thr"><span>🖨️ ขาว/ดำล้วน (ปริ้นเตอร์ความร้อน)</span></div>
+<div class="r"><input type="checkbox" id="bg"><span>🧽 ลบพื้นหลัง (เหลือเฉพาะตัวงาน)</span></div>
 <label>ความสว่าง <b id="bv"></b></label><input type="range" id="bri" min="-100" max="100">
 <label>คอนทราสต์ <b id="cvv"></b></label><input type="range" id="con" min="-100" max="100">
 <div class="bt">
@@ -311,7 +313,7 @@ aside .bt button{justify-content:center;border-radius:12px}
 const $=s=>document.querySelector(s);
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 let src=null,fname='label.pdf',pages=[],cur=0,sel=null,Z=1,task=null;
-const P0=()=>({bri:0,con:0,inv:0,gray:0,thr:0,t:128});
+const P0=()=>({bri:0,con:0,inv:0,gray:0,thr:0,bg:0,t:128});
 
 async function loadPDF(file){
   $('#st').textContent='กำลังโหลด…';
@@ -350,13 +352,31 @@ async function go(n){
   try{await task.promise}catch(e){}
 }
 
+
+function rmBg(a,w,h){
+  const H=new Map();let tot=0;
+  const add=(x,y)=>{const i=(y*w+x)*4;if(a[i+3]<250)return;const k=((a[i]>>4)<<8)|((a[i+1]>>4)<<4)|(a[i+2]>>4);let e=H.get(k);if(!e){e=[0,0,0,0];H.set(k,e)}e[0]++;e[1]+=a[i];e[2]+=a[i+1];e[3]+=a[i+2];tot++};
+  for(let x=0;x<w;x++){add(x,0);add(x,h-1)}for(let y=1;y<h-1;y++){add(0,y);add(w-1,y)}
+  let best=null;H.forEach(e=>{if(!best||e[0]>best[0])best=e});
+  if(!best||best[0]<tot*.4)return;
+  const B=[best[1]/best[0],best[2]/best[0],best[3]/best[0]];
+  for(let i=0;i<a.length;i+=4){
+    if(!a[i+3])continue;
+    const d=Math.max(Math.abs(a[i]-B[0]),Math.abs(a[i+1]-B[1]),Math.abs(a[i+2]-B[2]));
+    let al=(d-22)/38;al=al<0?0:al>1?1:al;
+    if(al<1){
+      if(al>.02)for(let c=0;c<3;c++){const v=(a[i+c]-(1-al)*B[c])/al;a[i+c]=v<0?0:v>255?255:v}
+      a[i+3]=Math.round(a[i+3]*al);
+    }
+  }
+}
 function proc(it){
   const im=it.img,k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
   const c=it.pc||(it.pc=document.createElement('canvas'));
   c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
   const x=c.getContext('2d',{willReadFrequently:true});
   x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-  const d=x.getImageData(0,0,c.width,c.height),a=d.data,P=it.p;
+  const d=x.getImageData(0,0,c.width,c.height),a=d.data,P=it.p;if(P.bg)rmBg(a,c.width,c.height);
   const cc=P.con*2.55,f=(259*(cc+255))/(255*(259-cc)),b=P.bri*2.55;
   for(let i=0;i<a.length;i+=4){
     let r=f*(a[i]+b-128)+128,g=f*(a[i+1]+b-128)+128,l=f*(a[i+2]+b-128)+128;
@@ -392,12 +412,12 @@ function select(it){
 }
 function sync(){
   const f=$('#ctl');f.disabled=!sel;const P=sel?sel.p:P0();
-  $('#inv').checked=!!P.inv;$('#gray').checked=!!P.gray;$('#thr').checked=!!P.thr;
+  $('#inv').checked=!!P.inv;$('#gray').checked=!!P.gray;$('#thr').checked=!!P.thr;$('#bg').checked=!!P.bg;
   $('#bri').value=P.bri;$('#con').value=P.con;
   const isT=!!(sel&&sel.isText);$('#txtBox').hidden=!isT;if(isT){$('#txt').value=sel.txt;$('#bx').checked=!!sel.box}
   $('#bv').textContent=P.bri;$('#cvv').textContent=P.con;
 }
-['inv','gray','thr'].forEach(k=>$('#'+k).onchange=e=>{if(sel){sel.p[k]=e.target.checked?1:0;proc(sel)}});
+['inv','gray','thr','bg'].forEach(k=>$('#'+k).onchange=e=>{if(sel){sel.p[k]=e.target.checked?1:0;proc(sel)}});
 ['bri','con'].forEach(k=>$('#'+k).oninput=e=>{if(sel){sel.p[k]=+e.target.value;proc(sel);sync()}});
 $('#rst').onclick=()=>{if(sel){sel.p=P0();proc(sel);sync()}};
 $('#del').onclick=del;
@@ -409,7 +429,7 @@ function addImage(file,inv){
   const img=new Image();
   img.onload=()=>{
     const p=pages[cur],w=p.w*.3,h=w*img.naturalHeight/img.naturalWidth;
-    const it={img,p:inv?{...P0(),inv:1}:P0(),x:(p.w-w)/2,y:(p.h-h)/2,w,h};
+    const it={img,p:inv?{...P0(),inv:1,bg:1}:P0(),x:(p.w-w)/2,y:(p.h-h)/2,w,h};
     p.items.push(it);addEl(it);select(it);try{it.el.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}
   };
   img.onerror=()=>flash('อ่านรูปไม่สำเร็จ');const rd=new FileReader();rd.onload=()=>{img.src=rd.result};rd.readAsDataURL(file);
@@ -594,9 +614,9 @@ const SHH=141.89,BF=5.2,LH=1.4;let selIt=null;
 function itemsLayout(d){const P=d.pos.det||{x:0,y:0};
  const L=d.items.map(i=>({k:i.id,t:i.t,x:i.x,y:i.y,s:i.s||1,ed:1}));
  L.forEach(e=>{e.auto=e.y==null;e.h=BF*e.s*(d.fsD||1)*LH*Math.max(1,String(e.t).split('\n').length)});
- if(L.every(e=>e.auto)){let b=SHH-29+P.y;for(let j=L.length-1;j>=0;j--){const e=L[j];e.y=b-e.h;e.x=50+P.x;b-=e.h}}
+ if(L.every(e=>e.auto)){let b=SHH-20+P.y;for(let j=L.length-1;j>=0;j--){const e=L[j];e.y=b-e.h;e.x=50+P.x;b-=e.h}}
  else{L.forEach((e,j)=>{if(!e.auto)return;const pv=L.slice(0,j).reverse().find(q=>q.y!=null);if(pv){e.x=pv.x;e.y=pv.y+pv.h}});
-  for(let j=L.length-1;j>=0;j--){const e=L[j];if(e.y!=null)continue;const nx=L[j+1];e.x=nx?nx.x:50;e.y=(nx?nx.y:SHH-29)-e.h}}
+  for(let j=L.length-1;j>=0;j--){const e=L[j];if(e.y!=null)continue;const nx=L[j+1];e.x=nx?nx.x:50;e.y=(nx?nx.y:SHH-20)-e.h}}
  return L}
 function setItP(k,o){if(k==='cut'){S.cutP={...(S.cutP||{}),...o};return}const i=S.items.find(a=>a.id===k);if(i)Object.assign(i,o)}
 function freezeIts(){itemsLayout(normD(S)).forEach(e=>{if(e.auto)setItP(e.k,{x:+e.x.toFixed(2),y:+e.y.toFixed(2)})})}
@@ -636,7 +656,7 @@ document.addEventListener('paste',async e=>{
  if(!$('#pdfView').classList.contains('hide')){if(fs.length){e.preventDefault();try{$('#pdfFrame').contentWindow.addImage(fs[0],1)}catch(err){toast('วางรูปไม่สำเร็จ')}}else toast('ไม่พบรูปในคลิปบอร์ด — ต้องคัดลอกเป็นรูปภาพ');return}
  if(!fs.length||$('#makeView').classList.contains('hide'))return;e.preventDefault();await addFiles(fs,true);});
 async function addFiles(files,autoInv){
- for(const f of files){const src=await shrink(f);S.imgs.push({id:'i'+Date.now()+Math.random().toString(36).slice(2,6),src,x:30,y:58,w:35,inv:0,sharp:0,con:100,bri:100,fx:autoInv?{...FX0(),inv:1}:FX0()});sel=S.imgs.at(-1).id;}
+ for(const f of files){const src=await shrink(f);S.imgs.push({id:'i'+Date.now()+Math.random().toString(36).slice(2,6),src,x:30,y:58,w:35,inv:0,sharp:0,con:100,bri:100,fx:autoInv?{...FX0(),inv:1,bg:1}:FX0()});sel=S.imgs.at(-1).id;}
  renderThumbs();renderSheet();}
 function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{let m=700,u;
  do{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);u=c.toDataURL('image/webp',.85);m*=.8}while(u.length>230000&&m>150);
@@ -644,17 +664,34 @@ function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{
 const cur=()=>S.imgs.find(i=>i.id===sel);
 function renderThumbs(){$('#thumbs').innerHTML=S.imgs.map(i=>`<img src="${i.src}" class="${i.id===sel?'on':''}" onclick="pick('${i.id}')">`).join('');
  const c=cur();$('#imgPanel').classList.toggle('hide',!c);
- if(c){const f=c.fx||{...FX0(),inv:c.inv>0?1:0};$('#fxInv').checked=!!f.inv;$('#fxGray').checked=!!f.gray;$('#fxThr').checked=!!f.thr;$('#fxBri').value=f.bri;$('#fxCon').value=f.con;fxLabels(f)}}
+ if(c){const f=c.fx||{...FX0(),inv:c.inv>0?1:0};$('#fxInv').checked=!!f.inv;$('#fxGray').checked=!!f.gray;$('#fxThr').checked=!!f.thr;$('#fxBg').checked=!!f.bg;$('#fxBri').value=f.bri;$('#fxCon').value=f.con;fxLabels(f)}}
 function pick(id){sel=id;renderThumbs();document.querySelectorAll('.im').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));}
-const FX0=()=>({bri:0,con:0,inv:0,gray:0,thr:0,t:128});
-const fxOn=i=>!!(i.fx&&(i.fx.inv||i.fx.gray||i.fx.thr||i.fx.bri||i.fx.con));
+const FX0=()=>({bri:0,con:0,inv:0,gray:0,thr:0,bg:0,t:128});
+const fxOn=i=>!!(i.fx&&(i.fx.inv||i.fx.gray||i.fx.thr||i.fx.bg||i.fx.bri||i.fx.con));
+function rmBg(a,w,h){
+  const H=new Map();let tot=0;
+  const add=(x,y)=>{const i=(y*w+x)*4;if(a[i+3]<250)return;const k=((a[i]>>4)<<8)|((a[i+1]>>4)<<4)|(a[i+2]>>4);let e=H.get(k);if(!e){e=[0,0,0,0];H.set(k,e)}e[0]++;e[1]+=a[i];e[2]+=a[i+1];e[3]+=a[i+2];tot++};
+  for(let x=0;x<w;x++){add(x,0);add(x,h-1)}for(let y=1;y<h-1;y++){add(0,y);add(w-1,y)}
+  let best=null;H.forEach(e=>{if(!best||e[0]>best[0])best=e});
+  if(!best||best[0]<tot*.4)return;
+  const B=[best[1]/best[0],best[2]/best[0],best[3]/best[0]];
+  for(let i=0;i<a.length;i+=4){
+    if(!a[i+3])continue;
+    const d=Math.max(Math.abs(a[i]-B[0]),Math.abs(a[i+1]-B[1]),Math.abs(a[i+2]-B[2]));
+    let al=(d-22)/38;al=al<0?0:al>1?1:al;
+    if(al<1){
+      if(al>.02)for(let c=0;c<3;c++){const v=(a[i+c]-(1-al)*B[c])/al;a[i+c]=v<0?0:v>255?255:v}
+      a[i+3]=Math.round(a[i+3]*al);
+    }
+  }
+}
 const PROCC=new Map(),LASTP={};
 const pkey=(i,P)=>i.id+'|'+JSON.stringify(P||i.fx)+'|'+String((i.src||'').length);
 function procSrc(i){return fxOn(i)?(PROCC.get(pkey(i))||LASTP[i.id]||i.src):i.src}
 async function ensureProc(imgs){await Promise.all((imgs||[]).filter(fxOn).map(async i=>{const P={...i.fx},k=pkey(i,P);if(PROCC.has(k))return;
  try{const im=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=i.src});
   const kk=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*kk));c.height=Math.max(1,Math.round(im.naturalHeight*kk));
-  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),a=d.data;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),a=d.data;if(P.bg)rmBg(a,c.width,c.height);
   const cc=P.con*2.55,f=(259*(cc+255))/(255*(259-cc)),b=P.bri*2.55;
   for(let n=0;n<a.length;n+=4){let r=f*(a[n]+b-128)+128,g=f*(a[n+1]+b-128)+128,l=f*(a[n+2]+b-128)+128;
    if(P.gray||P.thr){const y=.299*r+.587*g+.114*l;r=g=l=P.thr?(y>=P.t?255:0):y}
@@ -664,7 +701,7 @@ async function ensureProc(imgs){await Promise.all((imgs||[]).filter(fxOn).map(as
 let fxRaf=0;function fxChanged(i){cancelAnimationFrame(fxRaf);fxRaf=requestAnimationFrame(()=>ensureProc([i]).then(()=>renderSheet()))}
 function ensureFx(c){if(!c.fx){c.fx=FX0();if(c.inv>0)c.fx.inv=1;c.inv=0;c.sharp=0;c.con=100;c.bri=100}return c.fx}
 function fxLabels(f){$('#vBri').textContent=f.bri;$('#vCon').textContent=f.con}
-const FXMAP={fxInv:['inv',1],fxGray:['gray',1],fxThr:['thr',1],fxBri:['bri',0],fxCon:['con',0]};
+const FXMAP={fxInv:['inv',1],fxGray:['gray',1],fxThr:['thr',1],fxBg:['bg',1],fxBri:['bri',0],fxCon:['con',0]};
 Object.keys(FXMAP).forEach(id=>$('#'+id).addEventListener('input',e=>{const c=cur();if(!c)return;const f=ensureFx(c),[k,chk]=FXMAP[id];f[k]=chk?(e.target.checked?1:0):+e.target.value;fxLabels(f);fxChanged(c)}));
 function resetImg(){const c=cur();if(!c)return;c.fx=FX0();Object.assign(c,{inv:0,sharp:0,con:100,bri:100});renderThumbs();renderSheet();}
 function delImg(){S.imgs=S.imgs.filter(i=>i.id!==sel);sel=S.imgs.at(-1)?.id||null;renderThumbs();renderSheet();}
